@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Image Fight (Japan, Bootleg)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Image Fight</series>
+    <year>1988</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Shooter</category>
+
+    <setname>imgfightjb</setname>
+    <parent>imgfight</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Normal,Hard,Hardest,Debug Mode 2 lap" values="3,2,1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 25 05 FF FF FF FF FF F5 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="imgfightjb.zip|imgfight.zip">
+        <part crc="d83359a2" name="25.ic27.2l"/>
+        <part repeat="0xE000">00</part>
+        <part crc="61f89056" name="ic89.7b"/>
+        <part repeat="0x10000">00</part>
+        <part crc="38fce272" name="ic92.7e" offset="0x0" length="0x10000"/>
+        <part crc="d69c0722" name="ic91.7d" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="38fce272" name="ic92.7e" offset="0x0" length="0x10000"/>
+        <part crc="d69c0722" name="ic91.7d" offset="0x0" length="0x10000"/>
+        <part crc="592d2d80" name="ic108.9b"/>
+        <part repeat="0x10000">00</part>
+        <part crc="6aae3a46" name="ic111.9e" offset="0x0" length="0x10000"/>
+        <part crc="0e0aefcd" name="ic110.9d" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="6aae3a46" name="ic111.9e" offset="0x0" length="0x10000"/>
+        <part crc="0e0aefcd" name="ic110.9d" offset="0x0" length="0x10000"/>
+        <part crc="d4febb03" name="ic96.7k"/>
+        <part crc="973d7bbc" name="ic97.7l"/>
+        <part crc="2328880b" name="ic115.9k"/>
+        <part crc="6da001ea" name="ic116.9l"/>
+        <part crc="92bc7fda" name="ic94.7h"/>
+        <part crc="e63a5918" name="ic95.7j"/>
+        <part crc="27caec8e" name="ic113.9h"/>
+        <part crc="1933eb65" name="ic114.9j"/>
+        <part repeat="0x100000">00</part>
+        <part crc="cb64a194" name="ic28.lower.2n"/>
+        <part crc="45b68bf5" name="ic28.upper.2n"/>
+        <part repeat="0x20000">00</part>
+        <part crc="34ee2d77" name="ic30.3d"/>
+        <part crc="6bd2845b" name="ic31.3e"/>
+        <part crc="090d50e5" name="ic29.3c"/>
+        <part crc="3a8e3083" name="ic32.3f"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="b425c829" name="ic35.3k"/>
+        <part crc="e9bfe23e" name="ic36.3l"/>
+        <part crc="256e50f2" name="ic34.3j"/>
+        <part crc="4c682785" name="ic33.3h"/>
+    </rom>
+
+    <remark>Image Fight (Japan, Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

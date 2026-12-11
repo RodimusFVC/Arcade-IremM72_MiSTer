@@ -1,0 +1,81 @@
+<misterromdescription>
+    <name>Air Duel (US Location Test, M82 Hardware)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Air Duel</series>
+    <year>1990</year>
+    <manufacturer>Irem America</manufacturer>
+    <category>Shooter</category>
+
+    <setname>airduelu</setname>
+    <parent>airduel</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="BF,FF">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Very Easy,Easy,Normal,Hard" values="0,2,3,1"/>
+        <dip name="Demo Sounds" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Coin Mode" bits="11" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Coin A" bits="12,13" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="14,15" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 10 2E 01 FF FF FF FF BF FF 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="airduelu.zip|airduel.zip">
+        <part crc="16a858a3" name="r10-bgm.ic15"/>
+        <part crc="f8b54d6c" name="r10-m82a-l0.ic60"/>
+        <part crc="9e2b1ae7" name="r10-m82-l1.ic59" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="9e2b1ae7" name="r10-m82-l1.ic59" offset="0x0" length="0x20000"/>
+        <part crc="17f19965" name="r10-m82a-h0.ic52"/>
+        <part crc="bafc152a" name="r10-m82-h1.ic51" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="bafc152a" name="r10-m82-h1.ic51" offset="0x0" length="0x20000"/>
+        <part crc="2f0d599b" name="r10-obj0.ic44"/>
+        <part crc="9865856b" name="r10-obj1.ic45"/>
+        <part crc="d392aef2" name="r10-obj2.ic46"/>
+        <part crc="923240c3" name="r10-obj3.ic36"/>
+        <part repeat="0x80000">00</part>
+        <part crc="2d5e05d5" name="mt_f0.ic38"/>
+        <part crc="c68cd65f" name="mt_f1.ic39"/>
+        <part crc="a71feb2d" name="mt_f2.ic40"/>
+        <part crc="179f7562" name="mt_f3.ic41"/>
+        <part crc="339f474d" name="r10-vo.ic12"/>
+        <part repeat="0x20000">00</part>
+        <part crc="ce134b47" name="r10-chr0.ic49"/>
+        <part crc="097fd853" name="r10-chr1.ic48"/>
+        <part crc="6a94c1b9" name="r10-chr2.ic57"/>
+        <part crc="6637c349" name="r10-chr3.ic56"/>
+    </rom>
+
+    <remark>Air Duel (US Location Test, M82 Hardware) (Irem America)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

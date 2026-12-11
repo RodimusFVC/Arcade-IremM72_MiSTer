@@ -1,0 +1,82 @@
+<misterromdescription>
+    <name>Major Title (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Major Title</series>
+    <year>1990</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Sports</category>
+
+    <setname>majtitlej</setname>
+    <parent>majtitle</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F7">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Cabinet" bits="11,12" ids="Upright,Upright (2P),Cocktail" values="2,0,3"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 3E 01 FF FF FF FF FF F7 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="majtitlej.zip|majtitle.zip">
+        <part crc="e44260a9" name="mt_a-sp.ic15"/>
+        <part crc="702c9fd6" name="mt_a-l0-.ic60"/>
+        <part crc="8dbd91b5" name="mt_a-l1-.ic59" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="8dbd91b5" name="mt_a-l1-.ic59" offset="0x0" length="0x20000"/>
+        <part crc="b9682c70" name="mt_a-h0-.ic52"/>
+        <part crc="d9e97c30" name="mt_a-h1-.ic51" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="d9e97c30" name="mt_a-h1-.ic51" offset="0x0" length="0x20000"/>
+        <part crc="5618cddc" name="mt_n0.ic44"/>
+        <part crc="483b873b" name="mt_n1.ic45"/>
+        <part crc="4f5d665b" name="mt_n2.ic46"/>
+        <part crc="83571549" name="mt_n3.ic36"/>
+        <part crc="2d5e05d5" name="mt_f0.ic38"/>
+        <part crc="c68cd65f" name="mt_f1.ic39"/>
+        <part crc="a71feb2d" name="mt_f2.ic40"/>
+        <part crc="179f7562" name="mt_f3.ic41"/>
+        <part crc="eb24bb2c" name="mt_vo.ic12"/>
+        <part repeat="0x20000">00</part>
+        <part crc="780e7a02" name="mt_c0.ic49"/>
+        <part crc="45ad1381" name="mt_c1.ic48"/>
+        <part crc="5df5856d" name="mt_c2.ic57"/>
+        <part crc="f5316cc8" name="mt_c3.ic56"/>
+    </rom>
+
+    <remark>Major Title (Japan) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

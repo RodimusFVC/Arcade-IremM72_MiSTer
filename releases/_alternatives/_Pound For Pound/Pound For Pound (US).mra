@@ -1,0 +1,80 @@
+<misterromdescription>
+    <name>Pound For Pound (US)</name>
+    <region>US</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Pound for Pound</series>
+    <year>1990</year>
+    <manufacturer>Irem America</manufacturer>
+    <category>Sports</category>
+
+    <setname>poundforu</setname>
+    <parent>poundfor</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>trackball</special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="BF,FD">
+        <dip name="Round Time" bits="0,1" ids="60,90,120,150" values="2,3,1,0"/>
+        <dip name="Matches/Credit (2P)" bits="2" ids="1,2" values="1,0"/>
+        <dip name="Rounds/Match" bits="3" ids="2,3" values="1,0"/>
+        <dip name="Difficulty" bits="4" ids="Normal,Hard" values="1,0"/>
+        <dip name="Trackball Size" bits="5" ids="Small,Large" values="1,0"/>
+        <dip name="Demo Sounds" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9,10" ids="Upright,Upright (2P),Cocktail" values="2,1,3"/>
+        <dip name="Coin Mode" bits="11" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Coin A" bits="12,13" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="14,15" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 10 5E 01 FF FF FF FF BF FD 80 80 80 80 00 01
+            00 00 00 00 00 06 05 00 00 00 00 00 00 0E 0D 00
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="poundforu.zip|poundfor.zip">
+        <part crc="3f458a5b" name="pp-a-sp.4j"/>
+        <part crc="3374ce8f" name="pp-a-l0-a.9d"/>
+        <part crc="5b07b087" name="pp-a-l1-.9c" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="5b07b087" name="pp-a-l1-.9c" offset="0x0" length="0x20000"/>
+        <part crc="ff4c83a4" name="pp-a-h0-a.9e"/>
+        <part crc="f6c82f48" name="pp-a-h1-.9f" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="f6c82f48" name="pp-a-h1-.9f" offset="0x0" length="0x20000"/>
+        <part crc="951a41f8" name="ppb-n0.ic21"/>
+        <part crc="c609b7f2" name="ppb-n1.ic22"/>
+        <part crc="318c0b5f" name="ppb-n2.ic35"/>
+        <part crc="93dc9490" name="ppb-n3.ic10"/>
+        <part repeat="0x80000">00</part>
+        <part crc="03321664" name="ppa-v0.ic6"/>
+        <part crc="8a88a174" name="ppa-g00.ic19"/>
+        <part crc="e48a66ac" name="ppa-g10.ic11"/>
+        <part crc="12b93e79" name="ppa-g20.ic18"/>
+        <part crc="faa39aee" name="ppa-g30.ic10"/>
+    </rom>
+
+    <remark>Pound For Pound (US) (Irem America)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

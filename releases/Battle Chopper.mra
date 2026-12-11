@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Battle Chopper</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Battle Chopper</series>
+    <year>1987</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Shooter</category>
+
+    <setname>bchopper</setname>
+    <parent>bchopper</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,FD">
+        <dip name="Lives" bits="0,1" ids="1,2,3,4" values="0,2,3,1"/>
+        <dip name="Demo Sounds" bits="2" ids="Off,On"/>
+        <dip name="Bonus Life" bits="3" ids="80K 200K 350K,100K 250K 400K" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Difficulty" bits="11" ids="Normal,Hard" values="1,0"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 05 03 FF FF FF FF FF FD 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="bchopper.zip">
+        <part crc="9d201fea" name="mh_c-pr-b.ic1"/>
+        <part repeat="0xF000">00</part>
+        <part crc="9f887096" name="mh_c-l0-b.ic37"/>
+        <part crc="41dda999" name="mh_c-l1-b.ic36"/>
+        <part repeat="0x10000">00</part>
+        <part crc="11562221" name="mh_c-l3-b.ic34" offset="0x0" length="0x10000"/>
+        <part repeat="0x30000">00</part>
+        <part crc="11562221" name="mh_c-l3-b.ic34" offset="0x0" length="0x10000"/>
+        <part crc="f2feab16" name="mh_c-h0-b.ic40"/>
+        <part crc="a995d64f" name="mh_c-h1-b.ic41"/>
+        <part repeat="0x10000">00</part>
+        <part crc="ab9451ca" name="mh_c-h3-b.ic43" offset="0x0" length="0x10000"/>
+        <part repeat="0x30000">00</part>
+        <part crc="ab9451ca" name="mh_c-h3-b.ic43" offset="0x0" length="0x10000"/>
+        <part crc="f6e6e660" name="mh_c-00-a.ic53"/>
+        <part crc="708cdd37" name="mh_c-01-b.ic52"/>
+        <part crc="292c8520" name="mh_c-10-a.ic51"/>
+        <part crc="20904cf3" name="mh_c-11-b.ic50"/>
+        <part crc="1ab50c23" name="mh_c-20-a.ic49"/>
+        <part crc="c823d34c" name="mh_c-21-b.ic48"/>
+        <part crc="11f6c56b" name="mh_c-30-a.ic47"/>
+        <part crc="23134ec5" name="mh_c-31-b.ic46"/>
+        <part repeat="0x100000">00</part>
+        <part crc="d0c27e58" name="mh_c-v0-b.ic44"/>
+        <part repeat="0x30000">00</part>
+        <part crc="e46ed7bf" name="mh_b-a0-b.ic21"/>
+        <part crc="590605ff" name="mh_b-a1-b.ic22"/>
+        <part crc="f8158226" name="mh_b-a2-b.ic20"/>
+        <part crc="0f07b9b7" name="mh_b-a3-b.ic23"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="b5b95776" name="mh_b-b0-.ic26"/>
+        <part crc="74ca16ee" name="mh_b-b1-.ic27"/>
+        <part crc="b82cca04" name="mh_b-b2-.ic25"/>
+        <part crc="a7afc920" name="mh_b-b3-.ic24"/>
+    </rom>
+
+    <remark>Battle Chopper (World) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

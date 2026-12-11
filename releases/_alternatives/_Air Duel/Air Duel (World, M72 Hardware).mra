@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Air Duel (World, M72 Hardware)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Air Duel</series>
+    <year>1990</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Shooter</category>
+
+    <setname>airduelm72</setname>
+    <parent>airduel</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="BF,FF">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Very Easy,Easy,Normal,Hard" values="0,2,3,1"/>
+        <dip name="Demo Sounds" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Coin Mode" bits="11" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Coin A" bits="12,13" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="14,15" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 2A 04 FF FF FF FF BF FF 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="airduelm72.zip|airduel.zip">
+        <part crc="8785e4e2" name="ad_c-pr-c.ic1"/>
+        <part repeat="0xF000">00</part>
+        <part crc="b90c4ffd" name="ad_c-l0-c.ic37"/>
+        <part crc="9dd343f7" name="ad_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="9dd343f7" name="ad_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part crc="6467ed0f" name="ad_c-h0-c.ic40"/>
+        <part crc="9f7cfca3" name="ad_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="9f7cfca3" name="ad_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part crc="2f0d599b" name="ad-00.ic53"/>
+        <part crc="9865856b" name="ad-10.ic51"/>
+        <part crc="d392aef2" name="ad-20.ic49"/>
+        <part crc="923240c3" name="ad-30.ic47"/>
+        <part repeat="0x100000">00</part>
+        <part crc="339f474d" name="ad-v0.ic44"/>
+        <part repeat="0x20000">00</part>
+        <part crc="ce134b47" name="ad-a0.ic21"/>
+        <part crc="097fd853" name="ad-a1.ic22"/>
+        <part crc="6a94c1b9" name="ad-a2.ic20"/>
+        <part crc="6637c349" name="ad-a3.ic23"/>
+        <part repeat="0x80000">00</part>
+        <part crc="ce134b47" name="ad-b0.ic26"/>
+        <part crc="097fd853" name="ad-b1.ic27"/>
+        <part crc="6a94c1b9" name="ad-b2.ic25"/>
+        <part crc="6637c349" name="ad-b3.ic24"/>
+    </rom>
+
+    <remark>Air Duel (World, M72 Hardware) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

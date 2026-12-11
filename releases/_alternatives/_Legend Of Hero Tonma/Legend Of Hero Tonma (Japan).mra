@@ -1,0 +1,86 @@
+<misterromdescription>
+    <name>Legend Of Hero Tonma (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Legend of Hero Tonma</series>
+    <year>1989</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Platform</category>
+
+    <setname>lohtj</setname>
+    <parent>loht</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FB,FD">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="0,3,2,1"/>
+        <dip name="Demo Sounds" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Difficulty" bits="11,12" ids="Easy,Normal,Hard,Hardest" values="0,3,2,1"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 05 03 FF FF FF FF FB FD 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lohtj.zip|loht.zip">
+        <part crc="9fa9b496" name="tom_c-pr-.ic1"/>
+        <part repeat="0xF000">00</part>
+        <part crc="a224d928" name="tom_c-l0-.ic37"/>
+        <part crc="2f049b03" name="tom_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="2f049b03" name="tom_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part crc="2a752998" name="tom_c-h0-.ic40"/>
+        <part crc="714778b5" name="tom_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="714778b5" name="tom_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part crc="0b83265f" name="r200.ic53"/>
+        <part crc="8ec5f6f3" name="r210.ic51"/>
+        <part crc="a41d3bfd" name="r220.ic49"/>
+        <part crc="9d81a25b" name="r230.ic47"/>
+        <part repeat="0x100000">00</part>
+        <part crc="3ed51d1f" name="082.ic44"/>
+        <part repeat="0x30000">00</part>
+        <part crc="3ca3e771" name="r2a0.a0.ic21"/>
+        <part crc="7a05ee2f" name="r2a1.a1.ic22"/>
+        <part crc="79aa2335" name="r2a2.a2.ic20"/>
+        <part crc="789e8b24" name="r2a3.a3.ic23"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="44626bf6" name="078.b0.ic26"/>
+        <part crc="464952cf" name="079.b1.ic27"/>
+        <part crc="3db9b2c7" name="080.b2.ic25"/>
+        <part crc="f01fe899" name="081.b3.ic24"/>
+    </rom>
+
+    <remark>Legend Of Hero Tonma (Japan) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

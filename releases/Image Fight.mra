@@ -1,0 +1,88 @@
+<misterromdescription>
+    <name>Image Fight</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Image Fight</series>
+    <year>1988</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Shooter</category>
+
+    <setname>imgfight</setname>
+    <parent>imgfight</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Normal,Hard,Hardest,Debug Mode 2 lap" values="3,2,1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 25 03 FF FF FF FF FF F5 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="imgfight.zip">
+        <part crc="55f10458" name="if_c-pr-a.ic1"/>
+        <part repeat="0xF000">00</part>
+        <part crc="87c534fe" name="if_c-l0-a.ic37"/>
+        <part repeat="0x10000">00</part>
+        <part crc="c66ae348" name="if_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="c66ae348" name="if_c-l3-.ic34" offset="0x0" length="0x20000"/>
+        <part crc="f5c94464" name="if_c-h0-a.ic40"/>
+        <part repeat="0x10000">00</part>
+        <part crc="ea030541" name="if_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="ea030541" name="if_c-h3-.ic43" offset="0x0" length="0x20000"/>
+        <part crc="745e6638" name="if-c-00.ic53"/>
+        <part crc="b7108449" name="if-c-10.ic51"/>
+        <part crc="aef33cba" name="if-c-20.ic49"/>
+        <part crc="1f98e695" name="if-c-30.ic47"/>
+        <part repeat="0x100000">00</part>
+        <part crc="cb64a194" name="if_c-v0.ic44"/>
+        <part crc="45b68bf5" name="if_c-v1.ic45"/>
+        <part repeat="0x20000">00</part>
+        <part crc="34ee2d77" name="if_b-a0.ic21"/>
+        <part crc="6bd2845b" name="if_b-a1.ic22"/>
+        <part crc="090d50e5" name="if_b-a2.ic20"/>
+        <part crc="3a8e3083" name="if_b-a3.ic23"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="b425c829" name="if_b-b0.ic26"/>
+        <part crc="e9bfe23e" name="if_b-b1.ic27"/>
+        <part crc="256e50f2" name="if_b-b2.ic25"/>
+        <part crc="4c682785" name="if_b-b3.ic24"/>
+    </rom>
+
+    <remark>Image Fight (World) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

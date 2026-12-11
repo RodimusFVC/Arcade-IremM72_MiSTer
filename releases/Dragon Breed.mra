@@ -1,0 +1,82 @@
+<misterromdescription>
+    <name>Dragon Breed</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Dragon Breed</series>
+    <year>1989</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Shooter</category>
+
+    <setname>dbreed</setname>
+    <parent>dbreed</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Very Easy,Easy,Normal,Hard" values="0,2,3,1"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 2A 03 FF FF FF FF FF F5 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dbreed.zip">
+        <part crc="54a61560" name="db_a-sp-.ic14"/>
+        <part crc="d82b167e" name="db_a-l0-.ic68" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="d82b167e" name="db_a-l0-.ic68" offset="0x10000" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="d82b167e" name="db_a-l0-.ic68" offset="0x0" length="0x20000"/>
+        <part crc="e1177267" name="db_a-h0-.ic59" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="e1177267" name="db_a-h0-.ic59" offset="0x10000" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="e1177267" name="db_a-h0-.ic59" offset="0x0" length="0x20000"/>
+        <part crc="c027a8cf" name="db_k800m.00.ic2"/>
+        <part crc="093faf33" name="db_k801m.10.ic5"/>
+        <part crc="055b4c59" name="db_k802m.20.ic12"/>
+        <part crc="8ed63922" name="db_k803m.30.ic14"/>
+        <part repeat="0x100000">00</part>
+        <part crc="312f7282" name="db_a-v0-.ic11"/>
+        <part repeat="0x20000">00</part>
+        <part crc="4c83e92e" name="db_k804m.a0.ic50"/>
+        <part crc="835ef268" name="db_k805m.a1.ic49"/>
+        <part crc="5117f114" name="db_k806m.a2.ic51"/>
+        <part crc="8eb0c978" name="db_k807m.a3.ic52"/>
+    </rom>
+
+    <remark>Dragon Breed (World, M81 Hardware) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

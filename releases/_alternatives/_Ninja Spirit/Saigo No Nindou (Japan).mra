@@ -1,0 +1,91 @@
+<misterromdescription>
+    <name>Saigo No Nindou (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Ninja Spirit</series>
+    <year>1988</year>
+    <manufacturer>Irem</manufacturer>
+    <category>Platform</category>
+
+    <setname>nspiritj</setname>
+    <parent>nspirit</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FF,F5">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="2,3,1,0"/>
+        <dip name="Difficulty" bits="2,3" ids="Easy,Normal,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Demo Sounds" bits="11" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="12" ids="No,Yes"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 05 03 FF FF FF FF FF F5 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="nspiritj.zip|nspirit.zip">
+        <part crc="802d440a" name="nin_c-pr-.ic1"/>
+        <part repeat="0xF000">00</part>
+        <part crc="e520fa35" name="nin_c-l0-.ic37"/>
+        <part crc="b75c9a4d" name="nin_c-l1-.ic36"/>
+        <part crc="c52ca78c" name="nin_c-l2-.ic35"/>
+        <part crc="e754a87a" name="nin_c-l3-.ic34" offset="0x0" length="0x10000"/>
+        <part repeat="0x30000">00</part>
+        <part crc="e754a87a" name="nin_c-l3-.ic34" offset="0x0" length="0x10000"/>
+        <part crc="8603fab2" name="nin_c-h0-.ic40"/>
+        <part crc="cbc10586" name="nin_c-h1-.ic41"/>
+        <part crc="8ad818fa" name="nin_c-h2-.ic42"/>
+        <part crc="95b63a61" name="nin_c-h3-.ic43" offset="0x0" length="0x10000"/>
+        <part repeat="0x30000">00</part>
+        <part crc="95b63a61" name="nin_c-h3-.ic43" offset="0x0" length="0x10000"/>
+        <part crc="5f61d30b" name="nin-r00.ic53"/>
+        <part crc="0caad107" name="nin-r10.ic51"/>
+        <part crc="ef3617d3" name="nin-r20.ic49"/>
+        <part crc="175d2a24" name="nin-r30.ic47"/>
+        <part repeat="0x100000">00</part>
+        <part crc="a32e8caf" name="nin-v0.ic44"/>
+        <part repeat="0x30000">00</part>
+        <part crc="63f8f658" name="nin_b-a0.ic21"/>
+        <part crc="75eb8306" name="nin_b-a1.ic22"/>
+        <part crc="df532172" name="nin_b-a2.ic20"/>
+        <part crc="4dedd64c" name="nin_b-a3.ic23"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="1b0e08a6" name="b0.ic26"/>
+        <part crc="728727f0" name="b1.ic27"/>
+        <part crc="f87efd75" name="b2.ic25"/>
+        <part crc="98856cb4" name="b3.ic24"/>
+    </rom>
+
+    <remark>Saigo No Nindou (Japan) (Irem)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

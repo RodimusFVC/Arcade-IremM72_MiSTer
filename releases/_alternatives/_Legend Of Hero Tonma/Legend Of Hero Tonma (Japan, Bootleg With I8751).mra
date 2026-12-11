@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Legend Of Hero Tonma (Japan, Bootleg With I8751)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Legend of Hero Tonma</series>
+    <year>1989</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Platform</category>
+
+    <setname>lohtb2</setname>
+    <parent>loht</parent>
+    <mameversion>0289</mameversion>
+    <rbf>IremM72</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="FB,FD">
+        <dip name="Lives" bits="0,1" ids="2,3,4,5" values="0,3,2,1"/>
+        <dip name="Demo Sounds" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="4,5" ids="5C/1C,3C/1C,2C/1C,1C/1C"/>
+        <dip name="Coin B" bits="6,7" ids="1C/2C,1C/3C,1C/5C,1C/6C" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="8" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Coin Mode" bits="10" ids="Mode 1,Mode 2" values="1,0"/>
+        <dip name="Difficulty" bits="11,12" ids="Easy,Normal,Hard,Hardest" values="0,3,2,1"/>
+        <dip name="Stop Mode" bits="13" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="15" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 05 03 FF FF FF FF FB FD 80 80 80 80 00 01
+            04 03 02 01 08 07 06 05 0C 0B 0A 09 10 0F 0E 0D
+            13 14 11 12 16 16 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="lohtb2.zip|loht.zip">
+        <part crc="ac901e17" name="loht-a26.bin"/>
+        <part repeat="0xE000">00</part>
+        <part crc="3aa06730" name="loht-a10.bin"/>
+        <part crc="eab1d7bc" name="loht-a11.bin"/>
+        <part crc="b951346e" name="loht-a13.bin" offset="0x0" length="0x10000"/>
+        <part crc="cfb0390d" name="loht-a12.bin" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="b951346e" name="loht-a13.bin" offset="0x0" length="0x10000"/>
+        <part crc="cfb0390d" name="loht-a12.bin" offset="0x0" length="0x10000"/>
+        <part crc="ccc90e54" name="loht-a2.bin"/>
+        <part crc="ff8a98de" name="loht-a3.bin"/>
+        <part crc="79e007ec" name="loht-a5.bin" offset="0x0" length="0x10000"/>
+        <part crc="254ea4d5" name="loht-a4.bin" offset="0x0" length="0x10000"/>
+        <part repeat="0x20000">00</part>
+        <part crc="79e007ec" name="loht-a5.bin" offset="0x0" length="0x10000"/>
+        <part crc="254ea4d5" name="loht-a4.bin" offset="0x0" length="0x10000"/>
+        <part crc="df5ac5ee" name="loht-a16.bin"/>
+        <part crc="d7ecf849" name="loht-a17.bin"/>
+        <part crc="45220b01" name="loht-a8.bin"/>
+        <part crc="4af9bb3c" name="loht-a9.bin"/>
+        <part crc="25b85cfc" name="loht-a14.bin"/>
+        <part crc="464d8579" name="loht-a15.bin"/>
+        <part crc="763fa4ec" name="loht-a6.bin"/>
+        <part crc="a73568c7" name="loht-a7.bin"/>
+        <part repeat="0x100000">00</part>
+        <part crc="3ed51d1f" name="loht-a1.bin"/>
+        <part repeat="0x30000">00</part>
+        <part crc="3ca3e771" name="loht-a19.bin"/>
+        <part crc="7a05ee2f" name="loht-a20.bin"/>
+        <part crc="79aa2335" name="loht-a18.bin"/>
+        <part crc="789e8b24" name="loht-a21.bin"/>
+        <part repeat="0xC0000">00</part>
+        <part crc="44626bf6" name="loht-a24.bin"/>
+        <part crc="464952cf" name="loht-a25.bin"/>
+        <part crc="3db9b2c7" name="loht-a23.bin"/>
+        <part crc="f01fe899" name="loht-a22.bin"/>
+    </rom>
+
+    <remark>Legend Of Hero Tonma (Japan, Bootleg With I8751)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
