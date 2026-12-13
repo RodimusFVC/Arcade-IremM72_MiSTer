@@ -1,0 +1,31 @@
+00b00: f7 d0                 not     aw
+00b02: 36 a3 e6 27           mov     ss:[27E6h],aw
+00b06: e8 24 00              call    0B2Dh
+00b09: e8 86 00              call    0B92h
+00b0c: e8 6e 01              call    0C7Dh
+00b0f: e8 f0 00              call    0C02h
+00b12: e8 3f 01              call    0C54h
+00b15: e8 77 01              call    0C8Fh
+00b18: e8 8c 01              call    0CA7h
+00b1b: 0f 92                 fint    
+00b1d: fb                    ei      
+00b1e: b8 1e 0b              mov     aw,0B1Eh
+00b21: 50                    push    aw
+00b22: e8 91 01              call    0CB6h
+00b25: 75 01                 bne     0B28h
+00b27: c3                    ret     
+00b28: ff e0                 br      aw
+00b2a: 0f 92                 fint    
+00b2c: cf                    reti    
+00b2d: 36 c6 06 1e 28 00     mov     byte ptr ss:[281Eh],0h
+00b33: 36 c7 06 de 27 00 00  mov     word ptr ss:[27DEh],0h
+00b3a: 36 a1 e6 27           mov     aw,ss:[27E6h]
+00b3e: 0f 18 c4 01           test1   ah,1
+00b42: 74 07                 be      0B4Bh
+00b44: 36 0f 1d 06 de 27 01  set1    word ptr ss:[27DEh],1
+00b4b: 0f 18 c4 02           test1   ah,2
+00b4f: 74 07                 be      0B58h
+00b51: 36 0f 1d 06 de 27 02  set1    word ptr ss:[27DEh],2
+00b58: 0f 18 c0 07           test1   al,7
+00b5c: 74 07                 be      0B65h
+00b5e: 36 0f 1d 06 de 27 07  set1    word ptr ss:[27DEh],7

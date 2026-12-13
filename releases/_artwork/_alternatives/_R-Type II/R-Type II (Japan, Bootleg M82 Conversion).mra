@@ -78,6 +78,18 @@
         <part crc="6d530a32" name="rt2_c3.ic41"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            1B 8F A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 38 34 00 82 00 41
+            00 00 38 C2 00 07 F3 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="137"></nvram>
+
     <!-- Index 5: Artwork -->
     <rom index="5" md5="none" zip="/mame-artwork/rtype2.zip">
         <part>

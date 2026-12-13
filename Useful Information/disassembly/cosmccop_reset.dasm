@@ -1,0 +1,7 @@
+ffff0: fa              di      
+ffff1: ea 00 04 00 00  br      0000h:400h
+ffff6: ff ff           ???     
+ffff8: ff ff           ???     
+ffffa: ff ff           ???     
+ffffc: ff ff           ???     
+ffffe: ff ff           ???     

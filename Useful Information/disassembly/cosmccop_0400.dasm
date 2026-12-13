@@ -1,0 +1,17 @@
+00400: fa                 di      
+00401: b9 ff ff           mov     cw,0FFFFh
+00404: e2 fe              dbnz    404h
+00406: b8 00 ff           mov     aw,0FF00h
+00409: 8e d8              mov     ds0,aw
+0040b: b8 00 9f           mov     aw,9F00h
+0040e: 88 26 ff 0f        mov     [0FFFh],ah
+00412: 8e d8              mov     ds0,aw
+00414: c6 06 eb 0f 4c     mov     byte ptr [0FEBh],4Ch
+00419: c6 06 0a 0f 80     mov     byte ptr [0F0Ah],80h
+0041e: c6 06 4c 0f 07     mov     byte ptr [0F4Ch],7h
+00423: c6 06 4d 0f 47     mov     byte ptr [0F4Dh],47h
+00428: c6 06 4e 0f 07     mov     byte ptr [0F4Eh],7h
+0042d: c6 06 e1 0f 00     mov     byte ptr [0FE1h],0h
+00432: c7 06 e8 0f 00 07  mov     word ptr [0FE8h],700h
+00438: c6 06 eb 0f 0c     mov     byte ptr [0FEBh],0Ch
+0043d: b8 10 00           mov     aw,10h

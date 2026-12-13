@@ -1,0 +1,355 @@
+00430: 0f 00              ???     
+00432: c7 06 e8 0f 00 07  mov     word ptr [0FE8h],700h
+00438: c6 06 eb 0f 0c     mov     byte ptr [0FEBh],0Ch
+0043d: b8 10 00           mov     aw,10h
+00440: e7 8c              out     8Ch,aw
+00442: b8 00 e0           mov     aw,0E000h
+00445: 8e d8              mov     ds0,aw
+00447: be 00 3f           mov     ix,3F00h
+0044a: b0 00              mov     al,0h
+0044c: 88 04              mov     [ix],al
+0044e: 3a 04              cmp     al,[ix]
+00450: 74 03              be      455h
+00452: e9 05 00           br      45Ah
+00455: 46                 inc     ix
+00456: fe c0              inc     al
+00458: 75 f2              bne     44Ch
+0045a: 33 f6              xor     ix,ix
+0045c: e9 03 00           br      462h
+0045f: be 40 00           mov     ix,40h
+00462: e9 04 03           br      769h
+00465: 06                 push    ds1
+00466: ba 00 80           mov     dw,8000h
+00469: 8e c2              mov     ds1,dw
+0046b: e8 a3 09           call    0E11h
+0046e: 07                 pop     ds1
+0046f: c3                 ret     
+00470: 06                 push    ds1
+00471: 51                 push    cw
+00472: 52                 push    dw
+00473: 56                 push    ix
+00474: b8 00 80           mov     aw,8000h
+00477: 8e c0              mov     ds1,aw
+00479: 33 d2              xor     dw,dw
+0047b: 8b f3              mov     ix,bw
+0047d: e8 f4 08           call    0D74h
+00480: 5e                 pop     ix
+00481: 5a                 pop     dw
+00482: 59                 pop     cw
+00483: 07                 pop     ds1
+00484: c3                 ret     
+00485: e8 e8 ff           call    470h
+00488: b9 07 00           mov     cw,7h
+0048b: 06                 push    ds1
+0048c: 51                 push    cw
+0048d: b8 00 80           mov     aw,8000h
+00490: 8e c0              mov     ds1,aw
+00492: 8b d9              mov     bw,cw
+00494: b9 10 00           mov     cw,10h
+00497: d1 c2              rol     dw,1
+00499: 8a c2              mov     al,dl
+0049b: 25 01 00           and     aw,1h
+0049e: 0d 30 00           or      aw,30h
+004a1: ab                 stmw    
+004a2: 8b c3              mov     aw,bw
+004a4: ab                 stmw    
+004a5: e2 f0              dbnz    497h
+004a7: 59                 pop     cw
+004a8: 07                 pop     ds1
+004a9: c3                 ret     
+004aa: e8 c3 ff           call    470h
+004ad: b9 07 00           mov     cw,7h
+004b0: 06                 push    ds1
+004b1: 51                 push    cw
+004b2: b8 00 80           mov     aw,8000h
+004b5: 8e c0              mov     ds1,aw
+004b7: 8b d9              mov     bw,cw
+004b9: b9 08 00           mov     cw,8h
+004bc: 8a c2              mov     al,dl
+004be: 25 01 00           and     aw,1h
+004c1: 0d 30 00           or      aw,30h
+004c4: ab                 stmw    
+004c5: 8b c3              mov     aw,bw
+004c7: ab                 stmw    
+004c8: d0 ca              ror     dl,1
+004ca: e2 f0              dbnz    4BCh
+004cc: 59                 pop     cw
+004cd: 07                 pop     ds1
+004ce: c3                 ret     
+004cf: c3                 ret     
+004d0: 06                 push    ds1
+004d1: 50                 push    aw
+004d2: 53                 push    bw
+004d3: 51                 push    cw
+004d4: 52                 push    dw
+004d5: 55                 push    bp
+004d6: 8e 45 02           mov     ds1,[iy+2h]
+004d9: 8b 6d 0a           mov     bp,[iy+0Ah]
+004dc: 8b 5d 04           mov     bw,[iy+4h]
+004df: 8b 4d 08           mov     cw,[iy+8h]
+004e2: 8a c3              mov     al,bl
+004e4: 02 c7              add     al,bh
+004e6: 23 c5              and     aw,bp
+004e8: 26 88 07           mov     ds1:[bw],al
+004eb: 03 5d 06           add     bw,[iy+6h]
+004ee: e2 f2              dbnz    4E2h
+004f0: 8b 5d 04           mov     bw,[iy+4h]
+004f3: 8b 4d 08           mov     cw,[iy+8h]
+004f6: 8a c3              mov     al,bl
+004f8: 02 c7              add     al,bh
+004fa: 23 c5              and     aw,bp
+004fc: 26 8a 17           mov     dl,ds1:[bw]
+004ff: 23 d5              and     dw,bp
+00501: 3a c2              cmp     al,dl
+00503: 75 2d              bne     532h
+00505: 03 5d 06           add     bw,[iy+6h]
+00508: e2 ec              dbnz    4F6h
+0050a: b0 55              mov     al,55h
+0050c: 23 c5              and     aw,bp
+0050e: 8b 5d 04           mov     bw,[iy+4h]
+00511: 8b 4d 08           mov     cw,[iy+8h]
+00514: 26 88 07           mov     ds1:[bw],al
+00517: 26 8a 17           mov     dl,ds1:[bw]
+0051a: 23 d5              and     dw,bp
+0051c: 3a c2              cmp     al,dl
+0051e: 75 12              bne     532h
+00520: 03 5d 06           add     bw,[iy+6h]
+00523: e2 ef              dbnz    514h
+00525: 8a d0              mov     dl,al
+00527: b0 aa              mov     al,0AAh
+00529: 23 c5              and     aw,bp
+0052b: 3a c2              cmp     al,dl
+0052d: 75 df              bne     50Eh
+0052f: e9 05 00           br      537h
+00532: 8a 0d              mov     cl,[iy]
+00534: 0f 15 c6           set1    ix,cl
+00537: 5d                 pop     bp
+00538: 5a                 pop     dw
+00539: 59                 pop     cw
+0053a: 5b                 pop     bw
+0053b: 58                 pop     aw
+0053c: 07                 pop     ds1
+0053d: c3                 ret     
+0053e: 06                 push    ds1
+0053f: 50                 push    aw
+00540: 53                 push    bw
+00541: 51                 push    cw
+00542: 52                 push    dw
+00543: 55                 push    bp
+00544: 8e 45 02           mov     ds1,[iy+2h]
+00547: 8b 6d 0a           mov     bp,[iy+0Ah]
+0054a: 8b 5d 04           mov     bw,[iy+4h]
+0054d: 8b 4d 08           mov     cw,[iy+8h]
+00550: 8b c3              mov     aw,bw
+00552: 23 c5              and     aw,bp
+00554: 26 89 07           mov     ds1:[bw],aw
+00557: 03 5d 06           add     bw,[iy+6h]
+0055a: e2 f4              dbnz    550h
+0055c: 8b 5d 04           mov     bw,[iy+4h]
+0055f: 8b 4d 08           mov     cw,[iy+8h]
+00562: 8b c3              mov     aw,bw
+00564: 23 c5              and     aw,bp
+00566: 26 8b 17           mov     dw,ds1:[bw]
+00569: 23 d5              and     dw,bp
+0056b: 3b c2              cmp     aw,dw
+0056d: 75 2f              bne     59Eh
+0056f: 03 5d 06           add     bw,[iy+6h]
+00572: e2 ee              dbnz    562h
+00574: b8 55 55           mov     aw,5555h
+00577: 23 c5              and     aw,bp
+00579: 8b 5d 04           mov     bw,[iy+4h]
+0057c: 8b 4d 08           mov     cw,[iy+8h]
+0057f: 26 89 07           mov     ds1:[bw],aw
+00582: 26 8b 17           mov     dw,ds1:[bw]
+00585: 23 d5              and     dw,bp
+00587: 3b c2              cmp     aw,dw
+00589: 75 13              bne     59Eh
+0058b: 03 5d 06           add     bw,[iy+6h]
+0058e: e2 ef              dbnz    57Fh
+00590: 8b d0              mov     dw,aw
+00592: b8 aa aa           mov     aw,0AAAAh
+00595: 23 c5              and     aw,bp
+00597: 3b c2              cmp     aw,dw
+00599: 75 de              bne     579h
+0059b: e9 05 00           br      5A3h
+0059e: 8a 0d              mov     cl,[iy]
+005a0: 0f 15 c6           set1    ix,cl
+005a3: 5d                 pop     bp
+005a4: 5a                 pop     dw
+005a5: 59                 pop     cw
+005a6: 5b                 pop     bw
+005a7: 58                 pop     aw
+005a8: 07                 pop     ds1
+005a9: c3                 ret     
+005aa: 06                 push    ds1
+005ab: 8e c2              mov     ds1,dw
+005ad: 33 ff              xor     iy,iy
+005af: fc                 clr1    dir
+005b0: f3 ab              rep     stmw    
+005b2: 07                 pop     ds1
+005b3: c3                 ret     
+005b4: ba 00 80           mov     dw,8000h
+005b7: b9 00 10           mov     cw,1000h
+005ba: 33 c0              xor     aw,aw
+005bc: 33 db              xor     bw,bw
+005be: e8 06 00           call    5C7h
+005c1: ba 00 84           mov     dw,8400h
+005c4: b9 00 10           mov     cw,1000h
+005c7: 06                 push    ds1
+005c8: 8e c2              mov     ds1,dw
+005ca: 33 ff              xor     iy,iy
+005cc: fc                 clr1    dir
+005cd: ab                 stmw    
+005ce: 93                 xch     aw,bw
+005cf: ab                 stmw    
+005d0: 93                 xch     aw,bw
+005d1: e2 fa              dbnz    5CDh
+005d3: 07                 pop     ds1
+005d4: c3                 ret     
+005d5: e5 02              in      aw,2h
+005d7: 25 03 00           and     aw,3h
+005da: c3                 ret     
+005db: e8 f7 ff           call    5D5h
+005de: 75 fb              bne     5DBh
+005e0: c3                 ret     
+005e1: 51                 push    cw
+005e2: b9 00 e0           mov     cw,0E000h
+005e5: e8 ed ff           call    5D5h
+005e8: 74 0c              be      5F6h
+005ea: e2 f9              dbnz    5E5h
+005ec: e8 e6 ff           call    5D5h
+005ef: 74 05              be      5F6h
+005f1: e8 21 00           call    615h
+005f4: 74 f6              be      5ECh
+005f6: 59                 pop     cw
+005f7: c3                 ret     
+005f8: 51                 push    cw
+005f9: b9 00 e0           mov     cw,0E000h
+005fc: e2 fe              dbnz    5FCh
+005fe: 59                 pop     cw
+005ff: c3                 ret     
+00600: b9 0a 00           mov     cw,0Ah
+00603: 51                 push    cw
+00604: 33 c9              xor     cw,cw
+00606: e2 fe              dbnz    606h
+00608: 59                 pop     cw
+00609: e2 f8              dbnz    603h
+0060b: c3                 ret     
+0060c: e8 e9 ff           call    5F8h
+0060f: e8 03 00           call    615h
+00612: 74 fb              be      60Fh
+00614: c3                 ret     
+00615: e5 00              in      aw,0h
+00617: f7 d0              not     aw
+00619: 25 8f 00           and     aw,8Fh
+0061c: c3                 ret     
+0061d: b9 08 00           mov     cw,8h
+00620: 32 d2              xor     dl,dl
+00622: 51                 push    cw
+00623: 52                 push    dw
+00624: 8a da              mov     bl,dl
+00626: e8 07 00           call    630h
+00629: 5a                 pop     dw
+0062a: 59                 pop     cw
+0062b: fe c2              inc     dl
+0062d: e2 f3              dbnz    622h
+0062f: c3                 ret     
+00630: 1e                 push    ds0
+00631: 06                 push    ds1
+00632: 53                 push    bw
+00633: b8 00 08           mov     aw,800h
+00636: 8e d8              mov     ds0,aw
+00638: b8 00 a8           mov     aw,0A800h
+0063b: 8e c0              mov     ds1,aw
+0063d: 32 ff              xor     bh,bh
+0063f: 8b fb              mov     iy,bw
+00641: d1 e7              shl     iy,1
+00643: d1 e7              shl     iy,1
+00645: d1 e7              shl     iy,1
+00647: d1 e7              shl     iy,1
+00649: d1 e7              shl     iy,1
+0064b: 8a da              mov     bl,dl
+0064d: 8a 97 42 62        mov     dl,[bw+6242h]
+00651: b9 03 00           mov     cw,3h
+00654: 51                 push    cw
+00655: 57                 push    iy
+00656: 33 db              xor     bw,bw
+00658: d0 ea              shr     dl,1
+0065a: 73 03              bnc     65Fh
+0065c: bb 1f 00           mov     bw,1Fh
+0065f: 33 c0              xor     aw,aw
+00661: b9 01 00           mov     cw,1h
+00664: f3 ab              rep     stmw    
+00666: 8b c3              mov     aw,bw
+00668: b9 0f 00           mov     cw,0Fh
+0066b: f3 ab              rep     stmw    
+0066d: 5f                 pop     iy
+0066e: 59                 pop     cw
+0066f: 81 c7 00 04        add     iy,400h
+00673: e2 df              dbnz    654h
+00675: 5b                 pop     bw
+00676: 07                 pop     ds1
+00677: 1f                 pop     ds0
+00678: c3                 ret     
+00679: 1e                 push    ds0
+0067a: 06                 push    ds1
+0067b: b8 00 08           mov     aw,800h
+0067e: 8e d8              mov     ds0,aw
+00680: b8 00 a0           mov     aw,0A000h
+00683: 8e c0              mov     ds1,aw
+00685: 32 ff              xor     bh,bh
+00687: d1 e3              shl     bw,1
+00689: d1 e3              shl     bw,1
+0068b: d1 e3              shl     bw,1
+0068d: d1 e3              shl     bw,1
+0068f: d1 e3              shl     bw,1
+00691: 8b fb              mov     iy,bw
+00693: 8a da              mov     bl,dl
+00695: 80 eb 10           sub     bl,10h
+00698: 32 ff              xor     bh,bh
+0069a: d1 e3              shl     bw,1
+0069c: d1 e3              shl     bw,1
+0069e: d1 e3              shl     bw,1
+006a0: d1 e3              shl     bw,1
+006a2: 8b f3              mov     ix,bw
+006a4: d1 e3              shl     bw,1
+006a6: 03 f3              add     ix,bw
+006a8: 81 c6 00 20        add     ix,2000h
+006ac: b9 10 00           mov     cw,10h
+006af: ac                 ldmb    
+006b0: 26 88 05           mov     ds1:[iy],al
+006b3: ac                 ldmb    
+006b4: 26 88 85 00 04     mov     ds1:[iy+400h],al
+006b9: ac                 ldmb    
+006ba: 26 88 85 00 08     mov     ds1:[iy+800h],al
+006bf: 83 c7 02           add     iy,2h
+006c2: e2 eb              dbnz    6AFh
+006c4: 07                 pop     ds1
+006c5: 1f                 pop     ds0
+006c6: c3                 ret     
+006c7: 51                 push    cw
+006c8: e8 1a 00           call    6E5h
+006cb: 26 39 0f           cmp     ds1:[bw],cw
+006ce: 59                 pop     cw
+006cf: 74 03              be      6D4h
+006d1: 0f 15 c6           set1    ix,cl
+006d4: fe c1              inc     cl
+006d6: 26 39 57 02        cmp     ds1:[bw+2h],dw
+006da: 74 03              be      6DFh
+006dc: 0f 15 c6           set1    ix,cl
+006df: fe c1              inc     cl
+006e1: 83 c3 04           add     bw,4h
+006e4: c3                 ret     
+006e5: 1e                 push    ds0
+006e6: 33 c9              xor     cw,cw
+006e8: 33 d2              xor     dw,dw
+006ea: 33 c0              xor     aw,aw
+006ec: e8 0b 00           call    6FAh
+006ef: e8 08 00           call    6FAh
+006f2: e8 05 00           call    6FAh
+006f5: e8 02 00           call    6FAh
+006f8: 1f                 pop     ds0
+006f9: c3                 ret     
+006fa: 8e dd              mov     ds0,bp
+006fc: 33 ff              xor     iy,iy
+006fe: 8a 05              mov     al,[iy]

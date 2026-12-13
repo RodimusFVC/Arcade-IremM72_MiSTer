@@ -85,6 +85,18 @@
         <part crc="14c69f99" name="t60.b3.ic24"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            29 64 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 09 9E 00 43 50 00
+            00 00 09 98 00 06 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="73"></nvram>
+
     <remark>X Multiply (Japan, M72 Hardware) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

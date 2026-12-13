@@ -88,6 +88,17 @@
         <part crc="ad89b072" name="rt_b-b3.ic24"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            1E 29 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 2F 4A 00 71 45 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="113"></nvram>
+
     <remark>R-Type (Japan Prototype) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

@@ -1,0 +1,43 @@
+00c54: 33 c0           xor     aw,aw
+00c56: e7 02           out     2h,aw
+00c58: e8 74 f8        call    4CFh
+00c5b: 33 c0           xor     aw,aw
+00c5d: 36 a3 86 04     mov     ss:[486h],aw
+00c61: 36 a3 88 04     mov     ss:[488h],aw
+00c65: 36 a3 8a 04     mov     ss:[48Ah],aw
+00c69: b8 10 00        mov     aw,10h
+00c6c: 36 0b 06 e4 27  or      aw,ss:[27E4h]
+00c71: 36 a3 e4 27     mov     ss:[27E4h],aw
+00c75: e7 02           out     2h,aw
+00c77: b9 ff ff        mov     cw,0FFFFh
+00c7a: e2 fe           dbnz    0C7Ah
+00c7c: c3              ret     
+00c7d: bb f6 29        mov     bw,29F6h
+00c80: b9 10 00        mov     cw,10h
+00c83: b8 ff 00        mov     aw,0FFh
+00c86: 36 89 07        mov     ss:[bw],aw
+00c89: 83 c3 02        add     bw,2h
+00c8c: e2 f8           dbnz    0C86h
+00c8e: c3              ret     
+00c8f: 1e              push    ds0
+00c90: b8 00 20        mov     aw,2000h
+00c93: 8e d8           mov     ds0,aw
+00c95: b9 6e 00        mov     cw,6Eh
+00c98: be 50 04        mov     ix,450h
+00c9b: b8 00 e0        mov     aw,0E000h
+00c9e: 8e c0           mov     ds1,aw
+00ca0: bf 5e 3c        mov     iy,3C5Eh
+00ca3: f3 a4           rep     movbkb  
+00ca5: 1f              pop     ds0
+00ca6: c3              ret     
+00ca7: 33 c0           xor     aw,aw
+00ca9: 36 a3 00 04     mov     ss:[400h],aw
+00cad: 36 a3 02 04     mov     ss:[402h],aw
+00cb1: 36 a3 04 04     mov     ss:[404h],aw
+00cb5: c3              ret     
+00cb6: 55              push    bp
+00cb7: 36 8b 2e 04 04  mov     bp,ss:[404h]
+00cbc: 0b ed           or      bp,bp
+00cbe: 74 2d           be      0CEDh
+00cc0: 9c              push    psw
+00cc1: 36 ff 0e 04 04  dec     word ptr ss:[404h]

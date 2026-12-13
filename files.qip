@@ -5,6 +5,8 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_pool_pkg.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/x86sv/x86sv_all.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/x86sv/x86sv_fleet.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/x86sv/x86sv35_all.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/x86sv/x86sv35_fleet.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_all.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_fleet.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mcs51sv/mcs51sv.sv

@@ -76,6 +76,17 @@
         <part crc="6637c349" name="ad_=m82=_a-c3-d.ic56"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0D 77 F0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 3D 4E 00 82 15 20
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="130"></nvram>
+
     <remark>Air Duel (World, M82 Hardware) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

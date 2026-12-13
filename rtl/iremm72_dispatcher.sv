@@ -49,7 +49,7 @@ module iremm72_dispatcher
 //   variant 0 test card; m72 board: 1 M72, 2 M81, 3 M82, 4 M84, 5 M84-D-B (V35, not built), 6 M85, 7 lohtb bootleg
 //   game_flags2 = machine code within the variant (tools/gen_mra.py MACHINE)
 wire is_tc  = variant == 8'd0;
-wire is_m72 = variant >= 8'd1 && variant <= 8'd7 && variant != 8'd5;
+wire is_m72 = variant >= 8'd1 && variant <= 8'd7;      // 5 = M84-D-B (V35 main CPU)
 
 /////////////////////////////  Shared CPU / sound chip pool  /////////////////////////////
 
@@ -64,6 +64,8 @@ wire is_m72 = variant >= 8'd1 && variant <= 8'd7 && variant != 8'd5;
 //   upd4701_0/1 uPD4701A trackball counters (player 1 / 2): M85 Pound for Pound
 chip_pool_pkg::v30_i_t    v30_0_i,    m72_v30_0_i,    v30_idle;
 chip_pool_pkg::v30_o_t    v30_0_o;
+chip_pool_pkg::v35_i_t    v35_0_i,    m72_v35_0_i,    v35_idle;
+chip_pool_pkg::v35_o_t    v35_0_o;
 chip_pool_pkg::z80r_i_t   z80r_0_i,   m72_z80r_0_i,   z80r_idle;
 chip_pool_pkg::z80r_o_t   z80r_0_o;
 chip_pool_pkg::mcs51_i_t  mcs51_0_i,  m72_mcs51_0_i,  mcs51_idle;
@@ -83,6 +85,9 @@ chip_pool_pkg::upd4701_o_t upd4701_0_o, upd4701_1_o;
 
 always_comb begin
     v30_idle          = '0;
+    v35_idle       = '0;
+    v35_idle.reset = 1'b1;
+    v35_idle.p1_i  = 8'hE1;
     v30_idle.reset    = 1'b1;
     v30_idle.test_n   = 1'b1;
     z80r_idle         = '0;
@@ -118,6 +123,7 @@ always_comb begin
 end
 
 assign v30_0_i    = is_m72 ? m72_v30_0_i    : v30_idle;
+assign v35_0_i    = is_m72 ? m72_v35_0_i    : v35_idle;
 assign z80r_0_i   = is_m72 ? m72_z80r_0_i   : z80r_idle;
 assign mcs51_0_i  = is_m72 ? m72_mcs51_0_i  : mcs51_idle;
 assign ym2151_0_i = is_m72 ? m72_ym2151_0_i : ym2151_idle;
@@ -129,6 +135,7 @@ assign upd4701_0_i = is_m72 ? m72_upd4701_0_i : upd4701_idle;
 assign upd4701_1_i = is_m72 ? m72_upd4701_1_i : upd4701_idle;
 
 x86sv_v30 #(.NEC8080(1'b0)) v30_0 (.clk(clk), .i(v30_0_i), .o(v30_0_o));
+x86sv_v35 v35_0 (.clk(clk), .i(v35_0_i), .o(v35_0_o));
 
 t80sv_z80r #(.MODE(0), .T2WRITE(1), .IOWAIT(1)) z80r_0 (.clk(clk), .i(z80r_0_i), .o(z80r_0_o));
 
@@ -307,6 +314,8 @@ m72_board m72
     .in_ports(in_ports),
     .tb_pos(tb_pos),
     .v30_0_i(m72_v30_0_i),
+    .v35_0_i(m72_v35_0_i),
+    .v35_0_o(v35_0_o),
     .v30_0_o(v30_0_o),
     .z80r_0_i(m72_z80r_0_i),
     .z80r_0_o(z80r_0_o),

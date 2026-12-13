@@ -77,6 +77,18 @@
         <part crc="8ef566a1" name="hh_a3.ic64"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            29 14 E0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 09 A0 00 9F 40 20
+            00 00 0A 40 00 03 40 02
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="162"></nvram>
+
     <remark>Daiku No Gensan (Japan, M84 Hardware, Set 1) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

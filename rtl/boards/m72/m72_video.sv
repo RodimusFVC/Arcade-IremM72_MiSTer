@@ -69,7 +69,7 @@ localparam logic [24:0] T1_BASE  = 25'h3D0000;
 // ------------------------------------------------------------------ board configuration
 wire m82   = variant == 8'd3;
 logic bg_lg;                                         // M82 large BG map, latched per line (live or logged)
-wire fmt82 = variant == 8'd3 || variant == 8'd4 || variant == 8'd6;    // M82 / M84 / M85 tile word format
+wire fmt82 = variant == 8'd3 || variant == 8'd4 || variant == 8'd5 || variant == 8'd6;   // M82 / M84 / M84 V35 / M85 tile format
 wire bg_t1 = variant == 8'd1 || variant == 8'd7 || (variant == 8'd2 && machine == 8'd2);   // BG from tiles1: M72, M81 xmultipl (J3 = W)
 logic [8:0] dx_f, dx_b;
 always_comb begin
@@ -78,6 +78,7 @@ always_comb begin
         8'd2: begin dx_f = 9'd4; dx_b = 9'd6; end                       // M81 (hharry / xmultipl / dbreed)
         8'd3: begin dx_f = 9'd4; dx_b = 9'd6; end                       // M82 (6 - 256 = 6 mod 512 on a 512 map)
         8'd4: begin dx_f = 9'd4; dx_b = (machine == 8'd2) ? 9'd6 : 9'd4; end    // M84 rtype2 / hharryu
+        8'd5: begin dx_f = 9'd4; dx_b = 9'd6; end                       // M84 V35 board (cosmccop: hharryu offsets)
         8'd6: begin dx_f = 9'd6; dx_b = 9'd6; end                       // M85 poundfor
         default: ;
     endcase

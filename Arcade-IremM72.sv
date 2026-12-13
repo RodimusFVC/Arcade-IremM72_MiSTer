@@ -509,6 +509,7 @@ iremm72_dispatcher board
 
 hiscore #(
 	.HS_ADDRESSWIDTH(16),
+	.HS_SCOREWIDTH(9),          // 512 bytes: poundfor saves 400 (10 x 40)
 	.CFG_ADDRESSWIDTH(4),
 	.CFG_LENGTHWIDTH(2)
 ) hi (

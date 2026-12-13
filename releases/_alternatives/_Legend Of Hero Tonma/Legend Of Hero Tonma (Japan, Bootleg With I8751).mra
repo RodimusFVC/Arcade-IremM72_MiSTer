@@ -91,6 +91,18 @@
         <part crc="f01fe899" name="loht-a22.bin"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            20 D0 30 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 3A F4 00 32 36 20
+            00 00 3A DC 00 02 36 11
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="52"></nvram>
+
     <remark>Legend Of Hero Tonma (Japan, Bootleg With I8751)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

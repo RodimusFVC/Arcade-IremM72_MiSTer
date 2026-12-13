@@ -1,0 +1,31 @@
+004cf: c3        ret     
+004d0: 06        push    ds1
+004d1: 50        push    aw
+004d2: 53        push    bw
+004d3: 51        push    cw
+004d4: 52        push    dw
+004d5: 55        push    bp
+004d6: 8e 45 02  mov     ds1,[iy+2h]
+004d9: 8b 6d 0a  mov     bp,[iy+0Ah]
+004dc: 8b 5d 04  mov     bw,[iy+4h]
+004df: 8b 4d 08  mov     cw,[iy+8h]
+004e2: 8a c3     mov     al,bl
+004e4: 02 c7     add     al,bh
+004e6: 23 c5     and     aw,bp
+004e8: 26 88 07  mov     ds1:[bw],al
+004eb: 03 5d 06  add     bw,[iy+6h]
+004ee: e2 f2     dbnz    4E2h
+004f0: 8b 5d 04  mov     bw,[iy+4h]
+004f3: 8b 4d 08  mov     cw,[iy+8h]
+004f6: 8a c3     mov     al,bl
+004f8: 02 c7     add     al,bh
+004fa: 23 c5     and     aw,bp
+004fc: 26 8a 17  mov     dl,ds1:[bw]
+004ff: 23 d5     and     dw,bp
+00501: 3a c2     cmp     al,dl
+00503: 75 2d     bne     532h
+00505: 03 5d 06  add     bw,[iy+6h]
+00508: e2 ec     dbnz    4F6h
+0050a: b0 55     mov     al,55h
+0050c: 23 c5     and     aw,bp
+0050e: 8b 5d 04  mov     bw,[iy+4h]

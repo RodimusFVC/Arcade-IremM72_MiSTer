@@ -1,0 +1,70 @@
+005c0: 00 ba 00 84  add     [bp+ix-7C00h],bh
+005c4: b9 00 10     mov     cw,1000h
+005c7: 06           push    ds1
+005c8: 8e c2        mov     ds1,dw
+005ca: 33 ff        xor     iy,iy
+005cc: fc           clr1    dir
+005cd: ab           stmw    
+005ce: 93           xch     aw,bw
+005cf: ab           stmw    
+005d0: 93           xch     aw,bw
+005d1: e2 fa        dbnz    5CDh
+005d3: 07           pop     ds1
+005d4: c3           ret     
+005d5: e5 02        in      aw,2h
+005d7: 25 03 00     and     aw,3h
+005da: c3           ret     
+005db: e8 f7 ff     call    5D5h
+005de: 75 fb        bne     5DBh
+005e0: c3           ret     
+005e1: 51           push    cw
+005e2: b9 00 e0     mov     cw,0E000h
+005e5: e8 ed ff     call    5D5h
+005e8: 74 0c        be      5F6h
+005ea: e2 f9        dbnz    5E5h
+005ec: e8 e6 ff     call    5D5h
+005ef: 74 05        be      5F6h
+005f1: e8 21 00     call    615h
+005f4: 74 f6        be      5ECh
+005f6: 59           pop     cw
+005f7: c3           ret     
+005f8: 51           push    cw
+005f9: b9 00 e0     mov     cw,0E000h
+005fc: e2 fe        dbnz    5FCh
+005fe: 59           pop     cw
+005ff: c3           ret     
+00600: b9 0a 00     mov     cw,0Ah
+00603: 51           push    cw
+00604: 33 c9        xor     cw,cw
+00606: e2 fe        dbnz    606h
+00608: 59           pop     cw
+00609: e2 f8        dbnz    603h
+0060b: c3           ret     
+0060c: e8 e9 ff     call    5F8h
+0060f: e8 03 00     call    615h
+00612: 74 fb        be      60Fh
+00614: c3           ret     
+00615: e5 00        in      aw,0h
+00617: f7 d0        not     aw
+00619: 25 8f 00     and     aw,8Fh
+0061c: c3           ret     
+0061d: b9 08 00     mov     cw,8h
+00620: 32 d2        xor     dl,dl
+00622: 51           push    cw
+00623: 52           push    dw
+00624: 8a da        mov     bl,dl
+00626: e8 07 00     call    630h
+00629: 5a           pop     dw
+0062a: 59           pop     cw
+0062b: fe c2        inc     dl
+0062d: e2 f3        dbnz    622h
+0062f: c3           ret     
+00630: 1e           push    ds0
+00631: 06           push    ds1
+00632: 53           push    bw
+00633: b8 00 08     mov     aw,800h
+00636: 8e d8        mov     ds0,aw
+00638: b8 00 a8     mov     aw,0A800h
+0063b: 8e c0        mov     ds1,aw
+0063d: 32 ff        xor     bh,bh
+0063f: 8b fb        mov     iy,bw

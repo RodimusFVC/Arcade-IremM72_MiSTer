@@ -82,6 +82,18 @@
         <part crc="4b0e92f4" name="ge72b-b3.ic24"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0A 31 40 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 09 A0 00 9F 40 20
+            00 00 0A 40 00 03 40 02
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="162"></nvram>
+
     <remark>Daiku No Gensan (Japan, M72 Hardware) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

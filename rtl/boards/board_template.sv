@@ -24,6 +24,8 @@ module board_template
 
     output chip_pool_pkg::v30_i_t    v30_0_i,
     input  chip_pool_pkg::v30_o_t    v30_0_o,
+    output  chip_pool_pkg::v35_i_t    v35_0_i,
+    input  chip_pool_pkg::v35_o_t    v35_0_o,
     output chip_pool_pkg::z80r_i_t   z80r_0_i,
     input  chip_pool_pkg::z80r_o_t   z80r_0_o,
     output chip_pool_pkg::mcs51_i_t  mcs51_0_i,
@@ -101,6 +103,9 @@ always_comb begin
     rstbuf_0_i.rst    = 1'b1;
     m72audio_0_i      = '0;
     m72audio_0_i.rst  = 1'b1;
+    v35_0_i           = '0;
+    v35_0_i.reset     = 1'b1;
+    v35_0_i.p1_i      = 8'hE1;
     mb8421_0_i        = '0;
     mb8421_0_i.rst    = 1'b1;
     upd4701_0_i       = '0;

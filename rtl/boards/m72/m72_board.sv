@@ -28,6 +28,8 @@ module m72_board
 
     output chip_pool_pkg::v30_i_t     v30_0_i,
     input  chip_pool_pkg::v30_o_t     v30_0_o,
+    output  chip_pool_pkg::v35_i_t     v35_0_i,
+    input  chip_pool_pkg::v35_o_t     v35_0_o,
     output chip_pool_pkg::z80r_i_t    z80r_0_i,
     input  chip_pool_pkg::z80r_o_t    z80r_0_o,
     output chip_pool_pkg::mcs51_i_t   mcs51_0_i,
@@ -81,10 +83,13 @@ module m72_board
 );
 
 // ------------------------------------------------------------------ machine
-localparam logic [7:0] V_M72 = 8'd1, V_M81 = 8'd2, V_M82 = 8'd3, V_M84 = 8'd4, V_M85 = 8'd6, V_LOHTB = 8'd7;
+localparam logic [7:0] V_M72 = 8'd1, V_M81 = 8'd2, V_M82 = 8'd3, V_M84 = 8'd4, V_M84V35 = 8'd5, V_M85 = 8'd6, V_LOHTB = 8'd7;
 wire is_rtype  = variant == V_M72 && machine == 8'd1;
 wire snd_ram   = variant == V_M72;                      // M72: Z80 program in 64 KB RAM uploaded by the V30
-wire m84map    = variant == V_M84 || variant == V_M85;   // irq_line / dmaon memory mapped at B0000 / BC000
+wire m84map    = variant == V_M84 || variant == V_M84V35 || variant == V_M85;   // irq_line / dmaon at B0000 / BC000
+// M84-D-B (cosmccop, gallop, ltswords, kengo, kengoj): NEC V35 main CPU (its own interrupt controller: INTP0 = vblank,
+// INTP2 = raster; no 8259). The CPU slot is pending (V35 chip in progress); the board side below is ready.
+wire v35brd    = variant == V_M84V35;
 wire m82map    = variant == V_M82;                      // ... at E0000 / EC000
 wire io_irqdma = variant == V_M72 || variant == V_M81 || variant == V_LOHTB;   // ports 04 dmaon / 06 irq_line
 // i8751 / i80C31 protection + sample MCU: m72_8751 (3), airduel (4), imgfightjb (5), xmultiplm72 (6), dbreed m72 (7)
@@ -135,6 +140,9 @@ always_comb begin
             wram_pg = 6'h38; vbg_pg = 6'h35; pal1_pg = 8'hD8;                            // E0000 / D4000 / D8000
             if (variant == V_M84 && machine == 8'd2) begin pal0_pg = 8'hA0; pal1_pg = 8'hA8; end   // hharryu
         end
+        V_M84V35: begin                                                                  // kengo_map
+            wram_pg = 6'h38; vfg_pg = 6'h20; vbg_pg = 6'h21; pal0_pg = 8'hA0; pal1_pg = 8'hA8;   // E0000 / 80000 / 84000
+        end
         V_M82: begin wram_pg = 6'h34; vfg_pg = 6'h2B; vbg_pg = 6'h2C; pal0_pg = 8'hCC; pal1_pg = 8'hA4; end
         V_LOHTB: spr_pg = 10'h200;                                                       // 80000
         default: ;
@@ -143,10 +151,11 @@ end
 
 // ------------------------------------------------------------------ clock enables
 logic [2:0] div6;
-logic       ce8;
+logic       ce8, ce16;                                  // 8 MHz (V30, i8751) / 16 MHz (V35 oscillator fX)
 always_ff @(posedge clk) begin
     div6 <= (div6 == 3'd5) ? 3'd0 : div6 + 3'd1;
     ce8  <= div6 == 3'd5;
+    ce16 <= div6 == 3'd2 || div6 == 3'd5;
 end
 
 logic [25:0] zacc;
@@ -199,6 +208,10 @@ always_ff @(posedge clk) begin
     else if (irq_wr) ir2_kill <= 1'b1;                  // irq_line_w: ir2_w(0)
 end
 wire ir0 = vcnt == 9'd256;
+// V35 board interrupt pins (level, one scanline): INTP0 = vblank line, INTP2 = raster line
+// (cleared by an irq_line write); connect to the V35's INTP0 / INTP2 inputs when its slot exists
+wire v35_intp0 = v35brd && ir0;
+wire v35_intp2 = v35brd && ir2;
 wire ir2 = vcnt == raster_pos && !ir2_kill;
 
 // ------------------------------------------------------------------ program cache (DDR3 client 0)
@@ -213,9 +226,60 @@ m72_pcache pcache
     .pr_i(pc_pr_i), .pr_o(pr_o[22:20])
 );
 
-// ------------------------------------------------------------------ V30 bus
-wire        cmd_rd = ~v30_0_o.mrdc_n | ~v30_0_o.iorc_n | ~v30_0_o.inta_n;
-wire        cmd_wr = ~v30_0_o.mwtc_n | ~v30_0_o.iowc_n;
+// Irem / Nanao secure V35 opcode table (ltswords / kengo / kengoj; unknown entries = 90, NOP)
+// Based on MAME irem_cpu.cpp (Bryan McPhail, BSD-3-Clause)
+function automatic logic [7:0] nanao_dec(input logic [7:0] x);
+    logic [7:0] d;
+    case (x)
+        8'h00: d = 8'hFF; 8'h01: d = 8'h90; 8'h02: d = 8'h90; 8'h03: d = 8'h2C; 8'h04: d = 8'h90; 8'h05: d = 8'h90; 8'h06: d = 8'h43; 8'h07: d = 8'h88;
+        8'h08: d = 8'h90; 8'h09: d = 8'h13; 8'h0A: d = 8'h0A; 8'h0B: d = 8'hBD; 8'h0C: d = 8'hBA; 8'h0D: d = 8'h60; 8'h0E: d = 8'hEA; 8'h0F: d = 8'h90;
+        8'h10: d = 8'h90; 8'h11: d = 8'h90; 8'h12: d = 8'hF2; 8'h13: d = 8'h29; 8'h14: d = 8'hB3; 8'h15: d = 8'h22; 8'h16: d = 8'h90; 8'h17: d = 8'h0C;
+        8'h18: d = 8'hA9; 8'h19: d = 8'h5F; 8'h1A: d = 8'h9D; 8'h1B: d = 8'h07; 8'h1C: d = 8'h90; 8'h1D: d = 8'h90; 8'h1E: d = 8'h0B; 8'h1F: d = 8'hBB;
+        8'h20: d = 8'h8A; 8'h21: d = 8'h90; 8'h22: d = 8'h90; 8'h23: d = 8'h90; 8'h24: d = 8'h3A; 8'h25: d = 8'h3C; 8'h26: d = 8'h5A; 8'h27: d = 8'h38;
+        8'h28: d = 8'h99; 8'h29: d = 8'h90; 8'h2A: d = 8'hF8; 8'h2B: d = 8'h89; 8'h2C: d = 8'h90; 8'h2D: d = 8'h91; 8'h2E: d = 8'h90; 8'h2F: d = 8'h55;
+        8'h30: d = 8'hAC; 8'h31: d = 8'h40; 8'h32: d = 8'h73; 8'h33: d = 8'h90; 8'h34: d = 8'h59; 8'h35: d = 8'h90; 8'h36: d = 8'hFC; 8'h37: d = 8'h90;
+        8'h38: d = 8'h50; 8'h39: d = 8'hFA; 8'h3A: d = 8'h90; 8'h3B: d = 8'h25; 8'h3C: d = 8'h90; 8'h3D: d = 8'h34; 8'h3E: d = 8'h47; 8'h3F: d = 8'hB7;
+        8'h40: d = 8'h90; 8'h41: d = 8'h90; 8'h42: d = 8'h90; 8'h43: d = 8'h49; 8'h44: d = 8'h90; 8'h45: d = 8'h0F; 8'h46: d = 8'h8B; 8'h47: d = 8'h05;
+        8'h48: d = 8'hC3; 8'h49: d = 8'hA5; 8'h4A: d = 8'hBF; 8'h4B: d = 8'h83; 8'h4C: d = 8'h86; 8'h4D: d = 8'hC5; 8'h4E: d = 8'h90; 8'h4F: d = 8'h90;
+        8'h50: d = 8'h08; 8'h51: d = 8'h77; 8'h52: d = 8'h24; 8'h53: d = 8'hB4; 8'h54: d = 8'h90; 8'h55: d = 8'h92; 8'h56: d = 8'h90; 8'h57: d = 8'h3B;
+        8'h58: d = 8'h5E; 8'h59: d = 8'hB6; 8'h5A: d = 8'h80; 8'h5B: d = 8'h0D; 8'h5C: d = 8'h2E; 8'h5D: d = 8'hAB; 8'h5E: d = 8'hE7; 8'h5F: d = 8'h90;
+        8'h60: d = 8'h48; 8'h61: d = 8'h90; 8'h62: d = 8'hAD; 8'h63: d = 8'hC0; 8'h64: d = 8'h90; 8'h65: d = 8'h1B; 8'h66: d = 8'hC6; 8'h67: d = 8'hA3;
+        8'h68: d = 8'h04; 8'h69: d = 8'h90; 8'h6A: d = 8'h90; 8'h6B: d = 8'h90; 8'h6C: d = 8'h16; 8'h6D: d = 8'hB0; 8'h6E: d = 8'h7D; 8'h6F: d = 8'h98;
+        8'h70: d = 8'h87; 8'h71: d = 8'h46; 8'h72: d = 8'h8C; 8'h73: d = 8'h90; 8'h74: d = 8'h90; 8'h75: d = 8'hFE; 8'h76: d = 8'h90; 8'h77: d = 8'hCF;
+        8'h78: d = 8'h90; 8'h79: d = 8'h68; 8'h7A: d = 8'h84; 8'h7B: d = 8'h90; 8'h7C: d = 8'hD2; 8'h7D: d = 8'h90; 8'h7E: d = 8'h18; 8'h7F: d = 8'h51;
+        8'h80: d = 8'h76; 8'h81: d = 8'hA4; 8'h82: d = 8'h36; 8'h83: d = 8'h52; 8'h84: d = 8'hFB; 8'h85: d = 8'h90; 8'h86: d = 8'hB9; 8'h87: d = 8'h90;
+        8'h88: d = 8'h90; 8'h89: d = 8'hB1; 8'h8A: d = 8'h1C; 8'h8B: d = 8'h21; 8'h8C: d = 8'hE6; 8'h8D: d = 8'hB5; 8'h8E: d = 8'h17; 8'h8F: d = 8'h27;
+        8'h90: d = 8'h3D; 8'h91: d = 8'h45; 8'h92: d = 8'hBE; 8'h93: d = 8'hAE; 8'h94: d = 8'h90; 8'h95: d = 8'h4A; 8'h96: d = 8'h0E; 8'h97: d = 8'hE5;
+        8'h98: d = 8'h90; 8'h99: d = 8'h58; 8'h9A: d = 8'h1F; 8'h9B: d = 8'h61; 8'h9C: d = 8'hF3; 8'h9D: d = 8'h02; 8'h9E: d = 8'h90; 8'h9F: d = 8'hE8;
+        8'hA0: d = 8'h90; 8'hA1: d = 8'h90; 8'hA2: d = 8'h90; 8'hA3: d = 8'hF7; 8'hA4: d = 8'h56; 8'hA5: d = 8'h96; 8'hA6: d = 8'hAA; 8'hA7: d = 8'hBC;
+        8'hA8: d = 8'h4F; 8'hA9: d = 8'h90; 8'hAA: d = 8'h90; 8'hAB: d = 8'h79; 8'hAC: d = 8'hD0; 8'hAD: d = 8'h90; 8'hAE: d = 8'h2A; 8'hAF: d = 8'h12;
+        8'hB0: d = 8'h4E; 8'hB1: d = 8'hB8; 8'hB2: d = 8'h90; 8'hB3: d = 8'h41; 8'hB4: d = 8'h90; 8'hB5: d = 8'h90; 8'hB6: d = 8'hD3; 8'hB7: d = 8'h90;
+        8'hB8: d = 8'h2D; 8'hB9: d = 8'h33; 8'hBA: d = 8'hF6; 8'hBB: d = 8'h90; 8'hBC: d = 8'h90; 8'hBD: d = 8'h14; 8'hBE: d = 8'h90; 8'hBF: d = 8'h32;
+        8'hC0: d = 8'h5D; 8'hC1: d = 8'hA8; 8'hC2: d = 8'h53; 8'hC3: d = 8'h26; 8'hC4: d = 8'h2B; 8'hC5: d = 8'h20; 8'hC6: d = 8'h81; 8'hC7: d = 8'h75;
+        8'hC8: d = 8'h7F; 8'hC9: d = 8'h3E; 8'hCA: d = 8'h90; 8'hCB: d = 8'h90; 8'hCC: d = 8'h00; 8'hCD: d = 8'h93; 8'hCE: d = 8'h90; 8'hCF: d = 8'hB2;
+        8'hD0: d = 8'h57; 8'hD1: d = 8'h90; 8'hD2: d = 8'hA0; 8'hD3: d = 8'h90; 8'hD4: d = 8'h39; 8'hD5: d = 8'h90; 8'hD6: d = 8'h90; 8'hD7: d = 8'h72;
+        8'hD8: d = 8'h90; 8'hD9: d = 8'h01; 8'hDA: d = 8'h42; 8'hDB: d = 8'h74; 8'hDC: d = 8'h9C; 8'hDD: d = 8'h1E; 8'hDE: d = 8'h90; 8'hDF: d = 8'h5B;
+        8'hE0: d = 8'h90; 8'hE1: d = 8'hF9; 8'hE2: d = 8'h90; 8'hE3: d = 8'h2F; 8'hE4: d = 8'h85; 8'hE5: d = 8'h90; 8'hE6: d = 8'hEB; 8'hE7: d = 8'hA2;
+        8'hE8: d = 8'h90; 8'hE9: d = 8'hE2; 8'hEA: d = 8'h11; 8'hEB: d = 8'h90; 8'hEC: d = 8'h4B; 8'hED: d = 8'h7E; 8'hEE: d = 8'h90; 8'hEF: d = 8'h78;
+        8'hF0: d = 8'h90; 8'hF1: d = 8'h90; 8'hF2: d = 8'h09; 8'hF3: d = 8'hA1; 8'hF4: d = 8'h03; 8'hF5: d = 8'h90; 8'hF6: d = 8'h23; 8'hF7: d = 8'hC1;
+        8'hF8: d = 8'h8E; 8'hF9: d = 8'hE9; 8'hFA: d = 8'hD1; 8'hFB: d = 8'h7C; 8'hFC: d = 8'h90; 8'hFD: d = 8'h90; 8'hFE: d = 8'hC7; 8'hFF: d = 8'h06;
+        default: d = 8'h90;
+    endcase
+    return d;
+endfunction
+
+// ------------------------------------------------------------------ CPU bus: V30 (8288 commands) or V35 (strobes)
+//   V35 (M84-D-B): an access starts on MSTB / IOSTB (memory / I/O; refresh cycles ignored), R/W gives the direction,
+//   MREQ falling plays ALE's part, and every strobe start clears rdy too (back-to-back cycles keep MREQ low). The V35
+//   makes its own wait states (WTC); while the board has not finished an access by the time the V35 takes its data,
+//   its oscillator enable is held (ce16 gated below), so a program-cache miss stalls it as READY does the V30.
+wire        v35_stb = (~v35_0_o.mstb_n | ~v35_0_o.iostb_n) & v35_0_o.refrq_n;
+logic       v35_mreq_q;
+wire        cmd_rd = v35brd ? (v35_stb & v35_0_o.r_w)  : (~v30_0_o.mrdc_n | ~v30_0_o.iorc_n | ~v30_0_o.inta_n);
+wire        cmd_wr = v35brd ? (v35_stb & ~v35_0_o.r_w) : (~v30_0_o.mwtc_n | ~v30_0_o.iowc_n);
+wire        cpu_ale  = v35brd ? (~v35_0_o.mreq_n & v35_mreq_q) : v30_0_o.ale;
+wire        cpu_bhe_n = v35brd ? v35_0_o.ube_n : v30_0_o.bhe_n;
+wire [15:0] cpu_dout = v35brd ? v35_0_o.dout : v30_0_o.dout;
 logic       cmd_q, ale_q, rdy;
 logic [15:0] din_q;
 
@@ -237,8 +301,10 @@ localparam logic [4:0] R_NONE = 5'd0, R_ROM = 5'd1, R_WRAM = 5'd2, R_SPR = 5'd3,
                        R_DMA = 5'd12, R_DPR = 5'd13, R_SPR2 = 5'd14, R_RSC = 5'd15, R_M82B = 5'd16;
 
 wire start = (cmd_rd | cmd_wr) & ~cmd_q;
-wire [19:0] a  = v30_0_o.addr;
-wire [2:0]  cy = v30_0_o.cyc;                           // S2-S0: 000 INTA, 001 IO rd, 010 IO wr, 100 code, 101 rd, 110 wr
+wire [19:0] a  = v35brd ? v35_0_o.addr : v30_0_o.addr;
+// S2-S0: 000 INTA, 001 IO rd, 010 IO wr, 100 code, 101 rd, 110 wr (V35: from IOSTB and R/W; no INTA cycles)
+wire [2:0]  cy = v35brd ? (~v35_0_o.iostb_n ? (v35_0_o.r_w ? 3'b001 : 3'b010) : (v35_0_o.r_w ? 3'b101 : 3'b110))
+                        : v30_0_o.cyc;
 
 function automatic logic [4:0] decode(input logic [19:0] ad, input logic [2:0] c);
     if (c == 3'b000) return R_INTA;
@@ -280,7 +346,7 @@ always_comb begin
         7'h04, 7'h05, 7'h06,
         7'h07:   io_rd = (variant == V_M85) ? {upd4701_1_o.d, upd4701_0_o.d} : 16'h0000;   // poundfor 08-0F: trackballs
         7'h20,
-        7'h21:   io_rd = (variant == V_LOHTB) ? 16'h0000 : {8'h00, pic8259_0_o.dout};
+        7'h21:   io_rd = (variant == V_LOHTB || v35brd) ? 16'h0000 : {8'h00, pic8259_0_o.dout};
         default: io_rd = 16'h0000;
     endcase
 end
@@ -352,7 +418,8 @@ end
 
 always_ff @(posedge clk) begin
     cmd_q  <= cmd_rd | cmd_wr;
-    ale_q  <= v30_0_o.ale;
+    ale_q  <= cpu_ale;
+    v35_mreq_q <= v35_0_o.mreq_n;
     pc_req <= 1'b0;
     irq_wr <= 1'b0; pic_wr <= 1'b0; pic_rd <= 1'b0; pic_ia <= 1'b0; dma_go <= 1'b0;
     prot_code <= 1'b0; prot_crc <= 1'b0; smp_trig <= 1'b0; mculatch_w <= 1'b0;
@@ -362,7 +429,7 @@ always_ff @(posedge clk) begin
         soundlatch2 <= 8'h00; latch2_pend <= 1'b0; m82_tm <= 16'h0000; m82_rsc <= 1'b0;
         scroll[0] <= 16'd0; scroll[1] <= 16'd0; scroll[2] <= 16'd0; scroll[3] <= 16'd0;
     end else begin
-        if (v30_0_o.ale) rdy <= 1'b0;
+        if (cpu_ale || (v35brd && start)) rdy <= 1'b0;  // V35: every strobe (back-to-back cycles keep MREQ low)
         if (snd_ack) latch_pend <= 1'b0;
         if (snd_l2_rd) latch2_pend <= 1'b0;
         case (bst)
@@ -371,8 +438,8 @@ always_ff @(posedge clk) begin
                 acc_cyc <= cy;
                 acc_wr  <= cmd_wr;
                 acc_lo  <= ~a[0];
-                acc_hi  <= ~v30_0_o.bhe_n;
-                acc_d   <= v30_0_o.dout;
+                acc_hi  <= ~cpu_bhe_n;
+                acc_d   <= cpu_dout;
                 acc_rgn <= decode(a, cy);
                 sr_first <= 1'b1;
                 case (decode(a, cy))
@@ -428,7 +495,7 @@ always_ff @(posedge clk) begin
                 end
                 // strobes
                 if (acc_rgn == R_INTA) pic_ia <= 1'b1;
-                if (acc_rgn == R_IO && !acc_wr && acc_a[7:2] == 6'h10 && acc_lo && variant != V_LOHTB) pic_rd <= 1'b1;
+                if (acc_rgn == R_IO && !acc_wr && acc_a[7:2] == 6'h10 && acc_lo && variant != V_LOHTB && !v35brd) pic_rd <= 1'b1;
                 if (acc_rgn == R_DMA && acc_wr) dma_go <= 1'b1;
                 if (acc_rgn == R_DPR && prot_set && !acc_wr && acc_a[11:1] == 11'h7FD && acc_hi) prot_code <= 1'b1;
                 if (acc_rgn == R_DPR && prot_set && acc_wr && acc_a[11:1] == 11'h7FF && acc_hi && acc_d[15:8] == 8'h00)
@@ -454,7 +521,7 @@ always_ff @(posedge clk) begin
                         raster_pos <= v[8:0] - 9'd128;
                         irq_wr <= 1'b1;
                     end
-                    if (acc_a[7:2] == 6'h10 && acc_lo) pic_wr <= 1'b1;
+                    if (acc_a[7:2] == 6'h10 && acc_lo && !v35brd) pic_wr <= 1'b1;
                     if (m82map && acc_a[7:1] == 7'h46) begin        // 8C: tilemap control (bit 6 = 128 x 64 BG)
                         if (acc_lo) m82_tm[7:0]  <= acc_d[7:0];
                         if (acc_hi) m82_tm[15:8] <= acc_d[15:8];
@@ -471,13 +538,36 @@ always_ff @(posedge clk) begin
     end
 end
 
-assign v30_0_i.reset  = reset;
+assign v30_0_i.reset  = reset | v35brd;
 assign v30_0_i.ce     = ce8 & ~pause;
 assign v30_0_i.ready  = rdy;
 assign v30_0_i.intr   = pic8259_0_o.int_o;
 assign v30_0_i.nmi    = 1'b0;
 assign v30_0_i.test_n = 1'b1;
 assign v30_0_i.din    = din_q;
+
+// V35 (M84-D-B): port 1 = NMI (P10, idle high), INTP0 = vblank, INTP2 = raster, both active low (the programs leave
+// INTM at its reset value, falling edge, so the request comes at the start of the matching line), POLL low, READY
+// high. Secure parts (ltswords / kengo: machine 2) decrypt opcodes through the board's table on dec_a / dec_q.
+assign v35_0_i.reset = reset | ~v35brd;
+// The V35 takes read data at the end of T3: at least four fX ticks after its strobe goes active (T2 + T3, one fCLK
+// each, fCLK >= 2 fX ticks). Two ticks run free from the strobe's start; from the third the clock is held while the
+// board has not answered (program-cache miss), so a cache hit costs the CPU no time.
+logic [1:0] v35_tk;                                     // fX ticks since the strobe started (saturates at 3)
+always_ff @(posedge clk) begin
+    if (start) v35_tk <= 2'd0;
+    else if (ce16 && v35_stb && v35_tk != 2'd3) v35_tk <= v35_tk + 2'd1;
+end
+assign v35_0_i.ce    = ce16 & ~pause & ~(v35_stb & ~rdy & (v35_tk >= 2'd2));
+assign v35_0_i.din   = din_q;
+assign v35_0_i.p0_i  = 8'hFF;
+assign v35_0_i.p1_i  = {4'b1110, ~v35_intp2, 1'b1, ~v35_intp0, 1'b1};   // INTPn low = asserted
+assign v35_0_i.p2_i  = 8'h00;
+assign v35_0_i.pt_i  = 8'h00;
+assign v35_0_i.rxd   = 2'b11;
+assign v35_0_i.cts_i = 2'b00;
+assign v35_0_i.sec   = v35brd && machine == 8'd2;
+assign v35_0_i.dec_q = (v35brd && machine == 8'd2) ? nanao_dec(v35_0_o.dec_a) : v35_0_o.dec_a;
 
 assign pic8259_0_i.rst  = reset;
 assign pic8259_0_i.sp   = 1'b1;

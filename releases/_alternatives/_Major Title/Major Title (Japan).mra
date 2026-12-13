@@ -77,6 +77,17 @@
         <part crc="f5316cc8" name="mt_c3.ic56"/>
     </rom>
 
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            18 CE 10 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 2B A4 00 9B 4B 17
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="155"></nvram>
+
     <remark>Major Title (Japan) (Irem)</remark>
     <mratimestamp>20261030000000</mratimestamp>
 </misterromdescription>

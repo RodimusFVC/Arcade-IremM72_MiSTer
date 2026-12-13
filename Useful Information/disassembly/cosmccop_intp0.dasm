@@ -1,0 +1,70 @@
+10000: 1e                    push    ds0
+10001: 06                    push    ds1
+10002: 60                    push    r
+10003: b8 00 20              mov     aw,2000h
+10006: 8e d8                 mov     ds0,aw
+10008: e5 04                 in      aw,4h
+1000a: f7 d0                 not     aw
+1000c: 36 a3 e8 27           mov     ss:[27E8h],aw
+10010: 36 0f 19 06 de 27 03  test1   word ptr ss:[27DEh],3
+10017: 74 03                 be      1001Ch
+10019: e9 09 00              br      10025h
+1001c: b8 00 bc              mov     aw,0BC00h
+1001f: 8e c0                 mov     ds1,aw
+10021: 26 a3 00 00           mov     ds1:[0h],aw
+10025: 9a c0 11 00 00        call    0000h:11C0h
+1002a: 36 a1 08 28           mov     aw,ss:[2808h]
+1002e: 36 03 06 6c 3d        add     aw,ss:[3D6Ch]
+10033: e7 82                 out     82h,aw
+10035: 36 a1 0e 28           mov     aw,ss:[280Eh]
+10039: e7 80                 out     80h,aw
+1003b: 36 a1 14 28           mov     aw,ss:[2814h]
+1003f: be 00 b0              mov     ix,0B000h
+10042: 8e c6                 mov     ds1,ix
+10044: 26 a3 00 00           mov     ds1:[0h],aw
+10048: 36 a1 b0 28           mov     aw,ss:[28B0h]
+1004c: 36 03 06 6e 3d        add     aw,ss:[3D6Eh]
+10051: e7 86                 out     86h,aw
+10053: 36 a1 b2 28           mov     aw,ss:[28B2h]
+10057: e7 84                 out     84h,aw
+10059: fb                    ei      
+1005a: 0f 92                 fint    
+1005c: 9a 14 10 00 00        call    0000h:1014h
+10061: 9a ed 10 00 00        call    0000h:10EDh
+10066: 9a 2c 11 00 00        call    0000h:112Ch
+1006b: 36 ff 06 e0 27        inc     word ptr ss:[27E0h]
+10070: e5 02                 in      aw,2h
+10072: f7 d0                 not     aw
+10074: 36 8b 16 ee 27        mov     dw,ss:[27EEh]
+10079: 36 a3 ee 27           mov     ss:[27EEh],aw
+1007d: 33 d0                 xor     dw,aw
+1007f: 23 d0                 and     dw,aw
+10081: 36 89 16 f0 27        mov     ss:[27F0h],dw
+10086: 36 0f 19 06 de 27 03  test1   word ptr ss:[27DEh],3
+1008d: 74 03                 be      10092h
+1008f: e9 91 00              br      10123h
+10092: 36 0f 1d 06 de 27 03  set1    word ptr ss:[27DEh],3
+10099: 9a dc 1d 00 00        call    0000h:1DDCh
+1009e: 9a 0f 26 00 00        call    0000h:260Fh
+100a3: e5 02                 in      aw,2h
+100a5: 25 80 00              and     aw,80h
+100a8: 74 f9                 be      100A3h
+100aa: 36 f6 06 1e 28 ff     test    byte ptr ss:[281Eh],0FFh
+100b0: 74 08                 be      100BAh
+100b2: 36 fe 0e 1e 28        dec     byte ptr ss:[281Eh]
+100b7: e9 5d 00              br      10117h
+100ba: 36 0f 19 06 de 27 07  test1   word ptr ss:[27DEh],7
+100c1: 74 28                 be      100EBh
+100c3: 36 0f 19 06 de 27 04  test1   word ptr ss:[27DEh],4
+100ca: 75 13                 bne     100DFh
+100cc: 36 0f 19 06 ee 27 01  test1   word ptr ss:[27EEh],1
+100d3: 74 1d                 be      100F2h
+100d5: 36 0f 1d 06 de 27 04  set1    word ptr ss:[27DEh],4
+100dc: e9 38 00              br      10117h
+100df: 36 0f 19 06 ee 27 00  test1   word ptr ss:[27EEh],0
+100e6: 75 03                 bne     100EBh
+100e8: e9 2c 00              br      10117h
+100eb: 36 0f 1b 06 de 27 04  clr1    word ptr ss:[27DEh],4
+100f2: 36 ff 06 e2 27        inc     word ptr ss:[27E2h]
+100f7: 9a f1 1c 00 00        call    0000h:1CF1h
+100fc: 9a 83 18 00 00        call    0000h:1883h
